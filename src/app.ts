@@ -8,6 +8,7 @@ import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 import { requestContext } from "./middlewares/requestContext.js";
 import { accountsRouter } from "./modules/accounts/accounts.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { transactionsRouter } from "./modules/transactions/transactions.routes.js";
 
 export function createApp() {
   const app = express();
@@ -31,6 +32,7 @@ export function createApp() {
 
   app.use("/api/v1/auth", authRouter);
   app.use("/api/v1/accounts", accountsRouter);
+  app.use("/api/v1/transactions", transactionsRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
