@@ -7,6 +7,7 @@ import { prisma } from "./lib/prisma.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 import { requestContext } from "./middlewares/requestContext.js";
 import { accountsRouter } from "./modules/accounts/accounts.routes.js";
+import { adminRouter } from "./modules/admin/admin.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
 import { transactionsRouter } from "./modules/transactions/transactions.routes.js";
 
@@ -33,6 +34,7 @@ export function createApp() {
   app.use("/api/v1/auth", authRouter);
   app.use("/api/v1/accounts", accountsRouter);
   app.use("/api/v1/transactions", transactionsRouter);
+  app.use("/api/v1/admin", adminRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
